@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Warlords of Terra</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-layer">
+      <div id="top-bar">
+        <h1 class="game-title">WARLORDS OF TERRA</h1>
+        <div style="display: flex; gap: 20px">
+          <div class="stat-box">
+            <span>SKARBIEC</span> <span class="stat-val" id="gold">0</span>
+          </div>
+          <div class="stat-box">
+            <span>TURA</span>
+            <span class="stat-val" id="turn" style="color: white">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="bottom-bar">
+        <button onclick="setRecruit('infantry')">Piechota (100)</button>
+        <button onclick="setRecruit('tank')">Czołg (300)</button>
+        <button onclick="setRecruit('settler')">Osadnik (150)</button>
+        <button onclick="setRecruit('tower')" class="btn-tower">
+          Wieża (1000)
+        </button>
+        <div style="flex-grow: 1"></div>
+        <button class="end-turn" onclick="endTurn()">Koniec Tury</button>
+      </div>
+    </div>
+
+    <div id="sys-bar">
+      <div class="sys-item">
+        STATUS: <span id="sys-status" class="sys-val status-connecting">CONNECTING...</span>
+      </div>
+      <div class="sys-item">
+        DATA: <span id="sys-date" class="sys-val">--</span>
+      </div>
+      <div class="sys-item">
+        CZAS: <span id="sys-time" class="sys-val">--</span>
+      </div>
+      <div class="sys-item">
+        UPTIME: <span id="sys-uptime" class="sys-val">--</span>
+      </div>
+      <div class="sys-item load-item">
+        LOAD: <span id="sys-load" class="sys-val">--</span>
+      </div>
+    </div>
+
+    <div id="toast">BŁĄD</div>
+    
+    <div id="game-over-modal">
+      <h1 id="go-msg">KONIEC</h1>
+      <button onclick="location.reload()" class="btn-restart">
+        RESTART
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
